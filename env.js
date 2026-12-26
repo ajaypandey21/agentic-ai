@@ -8,4 +8,8 @@ function getGeminiApiKey() {
   return process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
 }
 
-module.exports = { getGeminiApiKey };
+function getTavilyApiKey() {
+  return process.env.TAVILY_API_KEY?.trim();
+}
+
+module.exports = { getGeminiApiKey, getTavilyApiKey };
