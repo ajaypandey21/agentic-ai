@@ -1,9 +1,11 @@
+const { getGeminiApiKey } = require('../env');
+
 const interactionsUrl = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 
 async function askGemini(input, instructions, tools, toolChoice = 'auto') {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = getGeminiApiKey();
   if (!apiKey) {
-    throw new Error('Add your Gemini API key as GEMINI_API_KEY in .env.');
+    throw new Error('Set GEMINI_API_KEY or GOOGLE_API_KEY in the project root .env.');
   }
 
   const response = await fetch(interactionsUrl, {
